@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+audio_cache/
+patient_recordings/
+.DS_Store
