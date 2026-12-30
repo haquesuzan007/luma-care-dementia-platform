@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Nunito', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+  }
+
+  body {
+    background-color: #FAF7F2;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Accessible visible focus ring for keyboard and assistive navigation */
+  *:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Large comfort accessibility mode */
+html.luma-large-text {
+  font-size: 18px;
+}
+
+/* High contrast accessibility mode */
+html.luma-high-contrast body {
+  background-color: #ffffff;
+  color: #020617;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body.luma-printing-sheet * {
+    visibility: hidden;
+  }
+  body.luma-printing-sheet #luma-print-sheet,
+  body.luma-printing-sheet #luma-print-sheet * {
+    visibility: visible;
+  }
+  body.luma-printing-sheet #luma-print-sheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 20px;
+    border: none;
+    box-shadow: none;
+  }
+}
